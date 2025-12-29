@@ -1,11 +1,16 @@
 package com.bahkade;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import com.bahkade.service.IMetier;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.context.annotation.ComponentScan;
+
+@ComponentScan(value = {"com.bahkade"})
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        ApplicationContext context = new AnnotationConfigApplicationContext(Main.class);
+        IMetier metier = context.getBean(IMetier.class);
+        metier.process();
+        System.out.println("Compute value " + metier.compute());
     }
 }
